@@ -8,12 +8,12 @@ export function Header() {
         <nav className={styles.navegacao}>
           <Link href="/">
             <h1 className={styles.logo}>
-              Catalog<span>Produtos</span>
+              Meus<span>Produtos</span>
             </h1>
           </Link>
         </nav>
 
-        <button className={styles.botaoLogin}>Entrar</button>
+        <button className={styles.botaoLogin}>Acessar Perfil</button>
       </section>
     </header>
   );

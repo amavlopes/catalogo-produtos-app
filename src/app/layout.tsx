@@ -1,21 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 
 import "./globals.css";
+import styles from "@/app/styles.module.css";
 import { Header } from "@/components/header";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Catálogo de Produtos",
+  title: "Meus Produtos",
   description: "Tudo o que você procura, reunido em um só catálogo.",
 };
 
@@ -26,12 +22,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${inter.className} antialiased`}>
         <Header />
-        <main>
-          <div className="container">{children}</div>
+        <main className={styles.main}>
+          <div className={styles.mainConteudo}>{children}</div>
         </main>
       </body>
     </html>
