@@ -1,0 +1,26 @@
+.produtoItem {
+  display: flex;
+  gap: 1rem;
+}
+
+.produtoImagemContainer {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  flex-shrink: 0;
+  border: 1px solid #e5e7eb;
+}
+
+.produtoImagem {
+  object-fit: contain;
+}
+
+.produtoContainer p {
+  margin-bottom: 1rem;
+}
+
+.produtoTitulo {
+  font-weight: bold;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}

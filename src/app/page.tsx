@@ -7,7 +7,7 @@ import consulImg from "../../public/assets/consul.webp";
 export default function Home() {
   return (
     <>
-      <h1 className={styles.titulo}>Lista de Produtos</h1>
+      <h1 className="titulo">Lista de Produtos</h1>
 
       <ul className={styles.produtosLista}>
         <li className={styles.produtoItem}>
