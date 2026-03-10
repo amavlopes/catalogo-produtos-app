@@ -1,24 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎓 MeusProdutos
 
-## Getting Started
+Projeto para validar conceitos referente à trilha de formação front-end reeskiling (NEXT.js)
 
-First, run the development server:
+---
+
+## 🏃 Como executar o projeto
+
+#### 1. Entre no diretório do projeto:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+  cd catalog-produtos-app
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+#### 2. Instale todas as dependências:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+  npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+#### 3. Execute a aplicação:
+
+```bash
+  npm run dev
+```
+
+Acesse a URL [http://localhost:3000](http://localhost:3000) para executar a aplicação
+
+---
+
+## 🧪 Explicações
+
+#### 1. Página Detalhe do Item SSR ou ISR
+
+Foi utilizado ISR para carregar os detalhes do item, não é necessário que ocorra uma requisição a cada acesso à página de detalhes, os dados não são privados e nem tão dinãmicos. Portanto, pode-se utilizar cache temporário com revalidação de dados a cada período de tempo definido pelo revalidate.
+
+#### 2. Estilização
+
+Foi utilizado CSS Modules, pois não houve a necessidade de criar estilos dinâmicos, ou seja, definição de estilos baseado em reatividade de dados, por exemplo. Mantendo a definição de estilos e componentes de forma separada.
 
 ## Learn More
 
