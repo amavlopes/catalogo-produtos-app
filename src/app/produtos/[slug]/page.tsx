@@ -1,50 +1,45 @@
 import Image from "next/image";
-
 import styles from "@/app/produtos/[slug]/styles.module.css";
-import consulImg from "../../../../public/assets/consul.webp";
+import Produto from "@/interfaces/produto";
 
 type Props = {
-  params: {
-    slug: string;
-  };
+  params: Promise<{ slug: string }>;
 };
 
-export default async function ProdutoDetalhe({ params }: Props) {
-  const { slug } = params;
+export default async function ProdutoDetalhe(props: Props) {
+  const { params } = await props;
+
+  const slug = (await params).slug;
+
+  if (!slug) return <p>Produto não encontrado</p>;
+
+  const res = await fetch(`http://localhost:3000/api/produtos/${slug}`, {
+    next: { revalidate: 3600 },
+  });
+
+  if (!res.ok) return <p>Produto não encontrado</p>;
+
+  const produto: Produto = await res.json();
 
   return (
     <>
       <h1 className="titulo">Detalhes</h1>
+
       <div className={styles.produtoItem}>
         <div className={styles.produtoImagemContainer}>
-          <Image
-            className={styles.produtoImagem}
-            src={consulImg}
-            fill
-            alt=""
-            priority
-          />
+          {produto.imagem && (
+            <Image
+              className={styles.produtoImagem}
+              src={produto.imagem}
+              fill
+              alt={produto.titulo}
+              priority
+            />
+          )}
         </div>
         <div className={styles.produtoContainer}>
-          <h2 className={styles.produtoTitulo}>Geladeira Consul</h2>
-
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat.
-          </p>
-
-          <p>
-            Duis aute irure dolor in reprehenderit in voluptate velit esse
-            cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-            cupidatat non proident, sunt in culpa qui officia deserunt mollit
-            anim id est laborum. Lorem ipsum dolor sit amet, consectetur
-            adipiscing elit, sed do eiusmod tempor incididunt ut labore et
-            dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
-            exercitation ullamco laboris nisi ut aliquip ex ea commodo
-            consequat.
-          </p>
+          <h2 className={styles.produtoTitulo}>{produto.titulo}</h2>
+          <p className={styles.produtoDescricao}>{produto.descricao}</p>
         </div>
       </div>
     </>

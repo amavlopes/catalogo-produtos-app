@@ -3,9 +3,11 @@ import { produtos } from "../data";
 
 export async function GET(
   request: Request,
-  { params }: { params: { slug: string } },
+  context: { params: { slug: string } },
 ) {
-  const produto = produtos.find((p) => p.slug === params.slug);
+  const slug = (await context.params).slug;
+
+  const produto = produtos.find((p) => p.slug === slug);
 
   if (!produto) {
     return NextResponse.json(

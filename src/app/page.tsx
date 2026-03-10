@@ -1,14 +1,7 @@
 import styles from "@/app/styles.module.css";
+import Produto from "@/interfaces/produto";
 import Image from "next/image";
 import Link from "next/link";
-
-interface ProdutoProps {
-  id: number;
-  slug: string;
-  titulo: string;
-  descricao: string;
-  imagem: string;
-}
 
 async function delayFetch(url: string, delay: number) {
   await new Promise((resolve) => setTimeout(resolve, delay));
@@ -17,12 +10,12 @@ async function delayFetch(url: string, delay: number) {
 }
 
 async function getProdutos() {
-  const produtos = await delayFetch("http://localhost:3000/api/produtos", 200);
+  const produtos = await delayFetch("http://localhost:3000/api/produtos", 2000);
   return produtos;
 }
 
 export default async function Home() {
-  const produtos: ProdutoProps[] = await getProdutos();
+  const produtos: Produto[] = await getProdutos();
 
   return (
     <>
@@ -33,7 +26,7 @@ export default async function Home() {
           <li key={produto.id} className={styles.produtoItem}>
             <Link
               className={styles.produtoLink}
-              href={`produtos/${produto.slug}`}
+              href={`/produtos/${produto.slug}`}
             >
               <div className={styles.produtoImagemContainer}>
                 {produto.imagem && (
